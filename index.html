@@ -37,10 +37,23 @@ body>header{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,4vw,
 @media(max-width:1190px){body>header{background-size:0,cover}}@media(max-width:1000px){#menu button{padding:0 11px}#brief button{gap:8px}#brief svg{width:34px;height:34px;padding:7px}body>header{gap:14px}}
 @media(max-width:800px){body>header{height:auto;grid-template-columns:1fr auto;gap:0;padding:9px 12px 0;background-position:center;background-size:0,cover}#menu{grid-column:1/-1;grid-row:2;height:43px;margin-top:6px;gap:0}#menu button{flex:1;padding:0 3px;font-size:14px;gap:5px}#brief{margin:10px 0;padding:0;grid-template-columns:1fr 1fr}#brief button{padding:9px 12px}#brief button:nth-child(3){border-left:none}#brief button:nth-child(n+3){border-top:1px solid var(--line)}#brief .arrow{display:none}#brief b{font-size:18px}#brief small{font-size:12px}#brief svg{width:29px;height:29px;padding:6px}.sheet{max-height:52dvh}main{margin:0 10px}}
 @media(max-width:370px){#menu svg,#brief svg{display:none}body>header{padding-inline:6px}#warning{font-size:10px}body>header button{padding-inline:6px}header i{margin-right:4px}}
+body>header{grid-template-columns:auto minmax(0,1fr) auto;gap:20px;background-size:0,cover}
+#menu{justify-content:center;gap:1px}#menu button{padding:0 clamp(7px,1.1vw,22px);font-size:14px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.boards>.card{margin:0;min-width:0}.boards .history{padding:14px 0}.boards .history p{color:#705947;margin:5px 0 0}.boards small{line-height:1.6}
+#extra .card{box-shadow:0 2px 8px #67352108}#extra .empty{padding:24px 5px}#extra .pad{min-width:0}.listing{margin:9px 0}.listing td{padding:7px 10px}.listing th{color:#73502e}.listing tbody tr:nth-child(even){background:#fffcf7}
+.calendar{grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr)}.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:15px;text-align:center}.month>b{padding:6px;color:#906d45}.month button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:8px;height:88px;gap:2px}.month button.on{background:#fbe9d3;border-color:#ab472d}.month .now b{background:#922e20;color:white;border-radius:12px;padding:0 7px}.month span{color:#8c301e;font-size:12px}.rate{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:7px;margin:10px 0}
+.signs,.totals{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.totals span,.signs>div{background:#faf3e8;padding:12px 16px;border-radius:6px}.totals b{font-size:18px;color:#842915;margin-left:8px}
+#paper{display:none}#extra .history>div{max-width:100%;overflow-wrap:anywhere}#actions{justify-content:flex-end}.rate input{min-width:0}#extra{padding-bottom:30px}
+@media(max-width:1170px){body>header{grid-template-columns:1fr auto;height:auto;padding:10px 14px 0;gap:4px}#menu{grid-column:1/-1;grid-row:2;justify-content:flex-start;height:44px;gap:0}#menu button{flex:1;padding:0 5px}}
+@media(max-width:820px){.boards{grid-template-columns:1fr}#menu{display:grid;grid-template-columns:repeat(4,1fr);height:auto}#menu button{min-height:38px;padding:0}#actions{justify-content:flex-start;gap:5px}#actions button{font-size:13px}.month button{padding:4px;height:72px;align-items:center}.month{gap:2px}.month small{font-size:11px}.month span{font-size:11px}.totals span{padding:7px}.totals b{font-size:15px}.rate{grid-template-columns:1fr 1fr}#extra .pad{padding:8px}.sheet{max-height:54vh}#extra input{max-width:100%}.month button{min-width:0}}
+@media print{body> *:not(#paper){display:none!important}body{background:white}#paper{display:block}.overflow{overflow:visible}#paper table{white-space:normal;table-layout:fixed;font-size:11px}#paper td,#paper th{padding:5px;overflow-wrap:anywhere}#paper tr{break-inside:avoid}@page{size:A4 landscape;margin:12mm}}
+
+@media(max-width:520px){.brand{display:none!important}.month small{font-size:10px;white-space:normal;line-height:1.15}.month button{padding-inline:0}body>header .bar{gap:4px}body>header b{white-space:nowrap}.panNote{overflow-wrap:anywhere}.month span{font-size:10px}#brief small{font-size:11px}}
+@media(max-width:360px){#warning{max-width:98px}body>header b{font-size:14px}body>header i{padding:3px 5px}#menu button{font-size:13px}}
 </style>
 <header><div class=bar><b><i>合</i>合家簿</b><small class=brand>法事管理</small></div><nav id=menu aria-label="主要導航"></nav><div class=bar><span id=warning>試用版 · 僅限虛構資料<br>變更只存於此瀏覽器</span><button onclick="resetBook()">還原示例</button></div></header>
 <main><div class=panel id=brief></div><div class="row heading"><div><small id=crumb></small><h2 id=heading></h2></div><div class=bar id=actions></div></div>
-<section class="panel crm-list-shell"><div id=tabs></div><div class="bar crm-list-toolbar"><strong id=count></strong><span class=space></span><input type=search id=q aria-label="搜尋" oninput="refreshList()"><div id=buttons class=bar></div></div><div id=tools class=bar></div><div id=results></div></section></main>
+<div id=extra></div><section id=lists class="panel crm-list-shell"><div id=tabs></div><div class="bar crm-list-toolbar"><strong id=count></strong><span class=space></span><input type=search id=q aria-label="搜尋" oninput="refreshList()"><div id=buttons class=bar></div></div><div id=tools class=bar></div><div id=results></div></section></main><div id=paper></div>
 <dialog id=profile aria-label="顧客詳情"></dialog><dialog id=editor aria-label="填寫資料"></dialog><div id=msg role=status></div>
 <dialog id=pan aria-label="八字排盤"></dialog><script>/* tyme4ts 1.5.2
 MIT License
@@ -7840,10 +7853,10 @@ let tool='',sort=-1,asc=true,group=-1,per=20,pn=1,chosen=new Set(),hidden=new Se
 function numbering(){let objects=db.flatMap(h=>[...(h.solo?[]:[h]),...h.m,...h.events]),n=Math.max(0,...objects.map(x=>x.seq||0));objects.forEach(x=>x.seq??=++n)}
 const code=(o,p='P')=>p+String(o.seq).padStart(5,'0');
 numbering();
-function resetBook(){if(confirm('只還原合家簿的試用資料？目前的示例變更會被取代。')){db=structuredClone(seed);initExamples();db.forEach(h=>h.m.forEach(prepare));numbering();storeBook();go(0,0)}}
+function resetBook(){if(confirm('還原試用資料會取代目前瀏覽器內的所有合家簿顧客、預約、收款及收費設定，確定繼續？')){db=structuredClone(seed);initExamples();rates=structuredClone(defaults);try{localStorage.removeItem(key+'-rates')}catch{}seedExtra();db.forEach(h=>h.m.forEach(prepare));numbering();storeBook();go(0,0)}}
 function storeBook(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{offline();return false}}
-function go(n,k=kind){page=n;kind=k;tool='';hidden.clear();clearQ()}
-function clearQ(){thisMonth=false;z=scope=$('q').value='';sort=group=-1;asc=true;hidden.clear();tool='';refreshList()}
+function go(n,k=kind){if(page!==n)window.scrollTo(0,0);query=payMode=cashMonth=category=bookingDate='';page=n;kind=k;tool='';hidden.clear();clearQ()}
+function clearQ(){category='';thisMonth=false;z=scope=$('q').value='';sort=group=-1;asc=true;hidden.clear();tool='';refreshList()}
 function refreshList(){document.querySelector('.sheet')?.scrollTo(0,0);pn=1;chosen.clear();draw()}
 let thisMonth=false;
 function jump(k){
@@ -7852,34 +7865,39 @@ function jump(k){
 }
 function summary(){
  const list=db.flatMap(h=>h.m),today=day(),month=today.slice(0,7)
- const totals=[db.filter(h=>!h.solo).length,list.length,list.filter(m=>due(m)&&due(m)<=today).length,db.reduce((n,h)=>n+h.events.filter(e=>e.date.startsWith(month)).length,0)]
+ const totals=[db.filter(h=>!h.solo).length,list.length,list.filter(m=>due(m)&&due(m)<=today).length,db.reduce((n,h)=>n+h.events.filter(e=>valid(e)&&e.date.startsWith(month)).length,0)]
  const icon=['M3 10 12 3l9 7v11H3z M9 21v-8h6v8','M15 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M3 21v-2a8 5 0 0 1 16 0v2', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2',paths[2]]
  $('brief').innerHTML=['家庭總數','個人總數','今日及逾期跟進','本月法事'].map((t,k)=>btn('jump('+k+')','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="'+icon[k]+'"/></svg><span><small>'+t+'</small><b>'+totals[k]+'</b><span class=unit>'+['戶','人','人','場'][k]+'</span></span><span class=arrow>›</span>')).join('')
 }
 function draw(){
 summary()
 
-$('menu').innerHTML=names.map((n,i)=>btn('go('+i+')',`<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="${paths[i]}"/></svg>${n}`,page===i?'active':'')).join('')
+$('menu').innerHTML=pages.map(i=>btn('go('+i+')',names[i],page===i?'active':'')).join('')
 $('menu').querySelector('.active').setAttribute('aria-current','page');$('crumb').textContent='首頁 / '+names[page];$('heading').textContent=names[page]
 $('actions').innerHTML=page?btn('findPerson()','＋ '+(page===1?'新增跟進':'登記法事'),'primary'):btn('create('+kind+')','＋ 新增顧客','primary')
+$('extra').hidden=page<3;$('lists').hidden=page>=3
+if(page>=3){$('results').innerHTML='';$('actions').innerHTML='';extra();return}
+$('actions').innerHTML+=page===0?btn('importForm()','批量匯入'):page===2?btn('rateForm()','項目收費')+pick('項目分類',[['','全部分類'],...[...new Set(events().map(x=>x.e.category||'其他'))].map(x=>[x,x])],category,'category=this.value;refreshList()'):''
+if(page===2||!page&&kind)$('actions').innerHTML+=btn('printSelected()','列印名單')
+$('actions').innerHTML+=btn('exportSheet()','匯出 Excel')
 $('tabs').innerHTML=page?'':['家庭檔案','個人檔案'].map((x,i)=>btn('go(0,'+i+')',x,i===kind?'on':'')).join('')
 $('q').placeholder=page===2?'搜尋項目、顧客、日期':'搜尋顧客、編號、電話'
 let s=norm($('q').value),match=(...keys)=>keys.some(v=>norm(String(v||'')).includes(s)),person=(i,j)=>link('openRecord('+i+','+j+')',db[i].m[j].name),home=i=>link('openRecord('+i+')',family(db[i])),recent=m=>due(m)||'',add=(id,data,html={},action='')=>rows.push({id,data,html,action})
 rows=[]
-cols=page===2?['法事編號','法事日期','法事項目','參與成員','所屬家庭','備註']:page===1?['檔案編號','顧客姓名','所屬家庭','聯絡電話','最近聯絡','跟進內容','下次跟進']:kind?['檔案編號','顧客姓名','生肖','所屬家庭','關係','聯絡電話','出生日期','時辰','出生地','八字','地址']:['檔案編號','家庭名稱','主要聯絡人','聯絡電話','家庭成員','地址','下次跟進']
+cols=page===2?['法事編號','法事日期','法事項目','參與成員','所屬家庭','分類','狀態','費用（港元）','備註']:page===1?['檔案編號','顧客姓名','所屬家庭','聯絡電話','最近聯絡','跟進內容','下次跟進']:kind?['檔案編號','顧客姓名','生肖','所屬家庭','關係','聯絡電話','出生日期','時辰','出生地','八字','地址']:['檔案編號','家庭名稱','主要聯絡人','聯絡電話','家庭成員','地址','下次跟進']
 db.forEach((h,i)=>{
 let fam=h.solo?'':family(h),hc=code(h,'F'),base=[fam,h.phone,h.addr,...(h.solo?[]:[hc])],ms=h.m.filter(m=>(!z||z===m.z)&&match(...base,m.name,m.tel,m.addr,code(m)));
 if(!page&&!kind&&!h.solo&&ms.length){let next=h.m.filter(due).sort((a,b)=>due(a).localeCompare(due(b)))[0];add(hc,[hc,fam,h.name,h.phone,ms.map(m=>m.name+(z?' · '+m.rel:'')).join('、'),h.addr,next?due(next):''],{1:home(i),4:ms.map(m=>person(i,h.m.indexOf(m))+(z?' ('+esc(m.rel)+')':'')).join('、'),6:next?pill(next):'—'},'<div class=familyActions>'+btn('rowMember('+i+',false)','＋ 新增成員','link')+btn('rowMember('+i+',true)','關聯已有個人','link')+btn('quickEvent('+i+',0,true)','登記法事')+'</div>')}
 h.m.forEach((m,j)=>{let id=code(m),l=last(m),d=recent(m),rel=h.solo?'':m.rel;
-if(!page&&kind&&ms.includes(m)&&(!scope||(scope==='未關聯')===!!h.solo))add(id,[id,m.name,m.z,fam,rel,phone(h,m),m.date?(m.cal||'新曆')+' '+m.date:'',m.hour,m.place,m.bz,m.addr||h.addr],{1:person(i,j),2:m.z?'<span class=tag>'+animal(m.z)+'</span>':'待補',3:h.solo?link('startLink('+i+')','＋ 關聯家庭'):home(i)},btn('viewPan('+i+','+j+')','八字排盤','link')+'　'+btn('quickEvent('+i+','+j+',false)','登記法事'))
-if(page===1&&l&&match(...base,m.name,m.tel,id,l.note)&&(!scope||scope==='到期'&&d&&d<=day()||scope==='待跟進'&&d||scope==='已完成'&&!d))add(id,[id,m.name,fam,phone(h,m),l.date,l.note,d],{1:person(i,j),2:h.solo?'—':home(i),6:pill(m)},btn('startFollow('+i+','+j+')','跟進'))
+if(!page&&kind&&ms.includes(m)&&(!scope||(scope==='未關聯')===!!h.solo))add(id,[id,m.name,m.z,fam,rel,phone(h,m),m.date?(m.cal||'新曆')+' '+m.date:'',m.hour,m.place,m.bz,m.addr||h.addr],{1:person(i,j),2:m.z?'<span class=tag>'+animal(m.z)+'</span>':'待補',3:h.solo?link('startLink('+i+')','＋ 關聯家庭'):home(i)},btn('whatsapp('+i+','+j+')','WhatsApp','link')+'　'+btn('viewPan('+i+','+j+')','八字排盤','link')+'　'+btn('quickEvent('+i+','+j+',false)','登記法事'))
+if(page===1&&l&&match(...base,m.name,m.tel,id,l.note)&&(!scope||scope==='到期'&&d&&d<=day()||scope==='待跟進'&&d||scope==='已完成'&&!d))add(id,[id,m.name,fam,phone(h,m),l.date,l.note,d],{1:person(i,j),2:h.solo?'—':home(i),6:pill(m)},btn('startFollow('+i+','+j+')','跟進')+' '+btn('whatsapp('+i+','+j+')','WhatsApp'))
 })
-if(page===2)h.events.forEach((e,k)=>{let id=code(e,'S');if(thisMonth&&!e.date.startsWith(day().slice(0,7)))return;if(match(...base,id,e.date,e.title,e.note,...e.ids.flatMap(j=>[h.m[j].name,h.m[j].tel])))add(id,[id,e.date,e.title,e.ids.map(j=>h.m[j].name).join('、'),fam,e.note],{3:e.ids.map(j=>person(i,j)).join('、'),4:h.solo?'—':home(i)},btn('startEvent('+i+','+k+')','修改'))})
+if(page===2)h.events.forEach((e,k)=>{if(category&&category!==(e.category||'其他'))return;let id=code(e,'S');if(thisMonth&&(!valid(e)||!e.date.startsWith(day().slice(0,7))))return;if(match(...base,id,e.date,e.title,e.note,...e.ids.flatMap(j=>[h.m[j].name,h.m[j].tel])))add(id,[id,e.date,e.title,e.ids.map(j=>h.m[j].name).join('、'),fam,e.category||'其他',state(e),fee(e)/100,e.note],{3:e.ids.map(j=>person(i,j)).join('、'),4:h.solo?'—':home(i)},btn('startEvent('+i+','+k+')','修改')+' '+btn('bill('+i+','+k+')','收款'))})
 })
 let cmp=(a,b,k)=>String(a.data[k]||'').localeCompare(String(b.data[k]||''),'zh-HK',{numeric:true})
 rows.sort((a,b)=>(group>=0&&cmp(a,b,group))||(sort>=0?cmp(a,b,sort)*(asc?1:-1):page===2?cmp(b,a,1):page===1?String(a.data[6]||'z').localeCompare(b.data[6]||'z'):0))
 $('count').innerHTML=(page?names[page]:kind?'個人列表':'家庭列表')+'　<small>共 '+rows.length+' 項'+(chosen.size?' · 已選 '+chosen.size:'')+'</small>'
-$('buttons').innerHTML=(thisMonth?btn('thisMonth=false;refreshList()',day().slice(0,7)+' ×','on'):'')+['分組','篩選','排序','欄位','重設','匯出檔案'].map((x,i)=>btn(i===4?'clearQ()':i===5?'exportRows()':'toggleTool('+i+')',['⊞','▽','⇅','▥','↻','↓'][i]+' '+x,tool===i||i===0&&group>=0||i===1&&(z||scope)||i===2&&sort>=0||i===3&&hidden.size?'on':'')).join('')
+$('buttons').innerHTML=(thisMonth?btn('thisMonth=false;refreshList()',day().slice(0,7)+' ×','on'):'')+['分組','篩選','排序','欄位','重設','CSV'].map((x,i)=>btn(i===4?'clearQ()':i===5?'exportRows()':'toggleTool('+i+')',['⊞','▽','⇅','▥','↻','↓'][i]+' '+x,tool===i||i===0&&group>=0||i===1&&(z||scope)||i===2&&sort>=0||i===3&&hidden.size?'on':'')).join('')
 let options=cols.map((x,i)=>[i,x]),changes='this.value;refreshList()';
 $('tools').innerHTML=tool===0?'按欄位分組 '+pick('分組',[[-1,'不分組'],...options],group,'group=+'+changes):tool===1?page===1?pick('進度',[['','全部跟進'],...['待跟進','到期','已完成'].map(x=>[x,x])],scope,'scope='+changes):page===2?'<label>法事日期 <input type=date value="'+esc($('q').value)+'" onchange="$(\'q\').value=this.value;refreshList()"></label>':'生肖 '+pick('生肖',[['','全部生肖'],...Z.map((x,i)=>[x,animals[i]+' '+x])],z,'z='+changes)+(kind?' 家庭關聯 '+pick('家庭關聯',[['','全部'],['已關聯','已關聯'],['未關聯','未關聯']],scope,'scope='+changes):''):tool===2?pick('排序',[[-1,'預設次序'],...options],sort,'sort=+'+changes)+btn('asc=!asc;draw()',asc?'升序 ↑':'降序 ↓'):tool===3?cols.slice(2).map((x,i)=>'<label><input type=checkbox '+(hidden.has(i+2)?'':'checked')+' onchange="this.checked?hidden.delete('+(i+2)+'):hidden.add('+(i+2)+');draw()">'+x+'</label>').join(''):''
 visible=cols.map((_,i)=>i).filter(i=>!hidden.has(i));let total=Math.max(1,Math.ceil(rows.length/per));pn=Math.min(pn,total);let offset=(pn-1)*per,prev=null
@@ -7902,11 +7920,11 @@ let info=fam?[['家庭名稱',esc(family(h))],['主要聯絡人',link('openRecor
 let basic=card('基本資料',fields(info))
 if(fam)basic+=card('家庭成員　'+h.m.length+' 人','<div class=bar>'+btn('newPersonal(hi)','＋ 新增成員')+btn('attachExisting()','關聯已有個人')+'</div><br><div class=overflow><table><thead><tr><th>顧客姓名</th><th>關係</th><th>生肖</th><th>生辰</th><th>聯絡電話</th></tr></thead><tbody>'+h.m.map((p,j)=>'<tr><td>'+link('openRecord(hi,'+j+')',p.name)+'</td><td>'+esc(p.rel)+'</td><td>'+animal(p.z)+'</td><td>'+birth(p)+'</td><td>'+esc(phone(h,p))+'</td></tr>').join('')+'</tbody></table></div>')
 else basic+=card('生辰資料',btn('viewPan(hi,mi)','八字排盤','primary')+'<hr>'+fields([['出生日期',birth(m)],['出生時辰',esc(m.hour||'待補')+(getClock(m.hour)?.exact?' · '+branches[getClock(m.hour).k]:'')],['生肖',animal(m.z)],['出生地',esc(m.place||'未填')],['生辰八字',esc(m.bz||'待補')]]))
-let history=card(fam?'家庭法事紀錄':'個人法事紀錄',btn('eventForm(-1)','＋ 登記法事','primary')+(events.map(e=>`<div class=history><div class=row><b>${esc(e.title)}　${esc(e.date)}</b>${link('eventForm('+e.k+')','修改')}</div>${e.ids.map(k=>esc(h.m[k].name)).join('、')}<p>${esc(e.note)}</p></div>`).join('')||'<div class=empty>尚無法事紀錄</div>'))
+let history=card(fam?'家庭法事紀錄':'個人法事紀錄',btn('eventForm(-1)','＋ 登記法事','primary')+(events.map(e=>`<div class=history><div class=row><b>${esc(e.title)}　${esc(e.date)}　${state(e)}</b>${link('eventForm('+e.k+')','修改')}</div>${e.ids.map(k=>esc(h.m[k].name)).join('、')}<p>${esc(e.note)}</p></div>`).join('')||'<div class=empty>尚無法事紀錄</div>'))
 let logs=card('跟進紀錄',(fam?h.m:[m]).map(p=>'<div class="row history"><b>'+esc(p.name)+'</b>'+pill(p)+btn('mi='+h.m.indexOf(p)+';followForm()','＋ 新增跟進')+'</div>'+[...(p.logs||[])].reverse().map(l=>'<div class=history><small>'+esc(l.date)+' · '+esc(l.method)+'</small><p>'+esc(l.note)+'</p></div>').join('')).join(''))
 P.innerHTML='<header><div><h2>'+esc(title)+'</h2><small>'+(fam?'家庭檔案 · '+code(h,'F'):'個人檔案 · '+code(m))+'</small></div><div class=bar>'+(trail.length?btn('previous()','返回上層'):'')+btn(fam?'editHome(false)':'member(mi)','修改','primary')+btn('P.close()','關閉')+'</div></header><div class=tabline>'+['基本資料','法事紀錄 ('+events.length+')','跟進紀錄'].map((t,i)=>btn('profileTab='+i+';show()',t,profileTab===i?'on':'')).join('')+'</div><div class=body>'+[basic,history,logs][profileTab]+'</div>';if(!P.open)P.showModal()
 }
-function cancelForm(){if(!leave())return;dirty=false;E.close()}
+function cancelForm(){if(!leave())return;bookingDate='';dirty=false;E.close()}
 E.oncancel=e=>{e.preventDefault();cancelForm()}
 function form(title,html,fn,mode=''){
 if(E.open&&!leave())return false;dirty=false;let createMode=mode==='create',editMode=mode==='edit';
@@ -7952,7 +7970,6 @@ function refresh(){let c=f.elements.cal.value;if(f.elements.date)dates[prev]=f.e
 f.elements.cal.onchange=refresh;refresh()}
 function useTitle(btn){$('f').elements.namedItem('title').value=btn.textContent;$('f').oninput()}
 function pickAll(){let a=[...$('f').querySelectorAll('[name=ids]')],v=!a.every(el=>el.checked);a.forEach(el=>el.checked=v);$('f').oninput()}
-function eventForm(i){let h=H(),e=h.events[i]||{ids:familyPage?[]:[mi],date:new Date(Date.now()+28800000).toISOString().slice(0,10)};form(i<0?'登記法事':'編輯法事','<div class=row><b>參與成員 *</b><small id=num>'+e.ids.length+' 人已選</small><button class=quick type=button onclick="pickAll()">全選／取消全選</button></div><div class=grid>'+h.m.map((m,k)=>'<label class=pick><input type=checkbox name=ids value="'+k+'" '+(e.ids.includes(k)?'checked':'')+'> '+esc(m.name)+' · '+esc(m.rel)+'</label>').join('')+'</div><hr>'+input('date','法事日期',e.date,true,'date')+input('title','法事項目',e.title,true).replace('maxlength','list=items maxlength')+'<datalist id=items><option>祈福</option><option>安太歲</option><option>酬神</option></datalist><div class=chips><button type=button onclick="useTitle(this)">祈福</button><button type=button onclick="useTitle(this)">安太歲</button><button type=button onclick="useTitle(this)">酬神</button></div><label>備註<textarea rows=3 name=note>'+esc(e.note)+'</textarea></label>',(o,d)=>{o.ids=d.getAll('ids').map(Number);if(!o.ids.length)return $('err').textContent='請選擇至少一位參與成員';if(i<0)h.events.push(o);else Object.assign(h.events[i],o);profileTab=1;if(!o.ids.includes(mi)&&!familyPage){mi=o.ids[0];trail=[];}save();})}
 function startEvent(i,k){trail=[];hi=i;mi=H().events[k].ids[0];familyPage=false;eventForm(k)}
 function startFollow(i,j){trail=[];familyPage=false;hi=i;mi=j;followForm()}
 function followForm(){form('跟進 · '+esc(M().name),'<p>聯絡電話　'+esc(phone(H(),M()))+'</p>'+select('method','聯絡方式','電話',['電話','WhatsApp','面談','其他'])+'<label>聯絡內容 *<textarea required name=note></textarea></label>'+input('next','下次跟進日期（留空表示已完成）','','','date'),o=>{(M().logs??=[]).push({...o,date:day()});profileTab=2;save()})}
@@ -8005,7 +8022,7 @@ else{if(db.some(h=>norm(h.phone)===norm(o.tel))&&!confirm('已有相同電話，
 if(E.dataset.direct){save();return}if(fromHome)trail.push([db.indexOf(originHome),0,true,0]);else{trail=[];go(0,1)}familyPage=false;profileTab=0;familyView=false;save()}
 
 function quickEvent(i,j,fam){trail=[];hi=i;mi=j;familyPage=fam;eventForm(-1)}
-function findPerson(){form('選擇顧客','<label>搜尋姓名、編號或電話<input type=search id=lookup oninput="suggest()"></label><div id=suggestions></div>',()=>{});$('f').querySelector('footer .primary').remove();suggest()}
+function findPerson(){if(page!==3&&page!==5)bookingDate='';form('選擇顧客','<label>搜尋姓名、編號或電話<input type=search id=lookup oninput="suggest()"></label><div id=suggestions></div>',()=>{});$('f').querySelector('footer .primary').remove();suggest()}
 function suggest(){let s=norm($('lookup').value);$('suggestions').innerHTML=db.flatMap((h,i)=>h.m.map((m,j)=>[m.name,code(m),phone(h,m),h.phone].some(v=>norm(v).includes(s))?'<div class="row history">'+esc(m.name)+' · '+esc(h.solo?'獨立個人':family(h))+' · '+esc(phone(h,m))+btn('dirty=false;E.close();'+(page===1?'startFollow('+i+','+j+')':'quickEvent('+i+','+j+',false)'),'選擇')+'</div>':'')).join('')||'沒有符合的顧客'}
 const pad2=n=>String(n).padStart(2,'0'),branches=['早子',...'丑寅卯辰巳午未申酉戌亥','晚子'].map(x=>x+'時')
 const periods=branches.map((x,k)=>x+' '+pad2(Math.max(0,2*k-1))+':00–'+pad2(Math.min(23,2*k))+':59')
@@ -8047,7 +8064,7 @@ function prepare(m){
 }
 function timeUI(m){
  let c=getClock(m.hour),mode=c?.exact?'準確時間':c?'只知時辰':'時辰不詳'
- return '<div class="full clockgrid">'+select('clockMode','出生時間',mode,['時辰不詳','只知時辰','準確時間'])+'<div id=clockbox></div>'+input('place','出生地（選填）',m.place).replace('maxlength','placeholder="例：香港、廣州" maxlength')+'</div><div class="full" id=chart></div>'+(m.hour&&!c?'<small class=full>原有時間記錄：'+esc(m.hour)+'</small>':'')+((m.originalBz||m.bz&&!m.calculated&&m.bz!=='待核實')?'<small class=full>原有八字紀錄：'+esc(m.originalBz||m.bz)+'</small>':'')
+ return '<div class="full clockgrid">'+select('clockMode','出生時間',mode,['時辰不詳','只知時辰','準確時間'])+'<div id=clockbox></div>'+input('place','出生地（選填）',m.place).replace('maxlength','placeholder="例：香港、廣州" maxlength')+'</div><div class="full">'+input('longitude','真太陽時校正 · 出生地經度（選填）',m.longitude??'',false,'number').replace('maxlength','min="-180" max="180" step="any" oninput="this.form.recalc()" placeholder="東經為正，西經為負；留空不校正" maxlength')+'<small>時間請先換成東八區標準時間。輸入經度後按均時差近似校正日、時柱，年、月柱仍按節氣時刻。</small></div><div class="full" id=chart></div>'+(m.hour&&!c?'<small class=full>原有時間記錄：'+esc(m.hour)+'</small>':'')+((m.originalBz||m.bz&&!m.calculated&&m.bz!=='待核實')?'<small class=full>原有八字紀錄：'+esc(m.originalBz||m.bz)+'</small>':'')
 }
 function setClock(f,m){
  let c=getClock(m.hour),mode=f.elements.clockMode.value,box=$('clockbox')
@@ -8057,9 +8074,9 @@ function setClock(f,m){
  box.oninput=()=>f.recalc()
 }
 function compute(f){
- let value=f.elements.date.value.trim(),pair=pairDate(f.elements.cal.value,value),mode=f.elements.clockMode.value,time=f.elements.clock?.value||f.elements.branch?.value||'',clock=getClock(time),p=pillars(pair,clock)
+ let value=f.elements.date.value.trim(),pair=pairDate(f.elements.cal.value,value),mode=f.elements.clockMode.value,time=f.elements.clock?.value||f.elements.branch?.value||'',clock=getClock(time),{p,detail}=calculate(pair,clock,f.elements.longitude.value)
  let signal=!pair?'填妥出生年月日後自動排盤（1901–2100）。':clock?clock.exact?branches[clock.k]+' · 按填寫時間排盤':branches[clock.k]+' · 以 '+pad2(clock.h)+':'+pad2(clock.m)+' 估算':'時辰未定，日柱按當日暫列，交節日的年、月柱可能待補。'
- $('chart').innerHTML='<div class="row charthead"><b>生辰八字</b><small>'+signal+'</small></div><div class=pillars>'+p.map((x,i)=>'<div>'+['年柱','月柱','日柱','時柱'][i]+'<b>'+(x||'待補')+'</b></div>').join('')+'</div><small>東八區標準時間 · 立春換年、節氣換月、23:00 換日。出生地只作記錄。</small>'
+ $('chart').innerHTML='<div class="row charthead"><b>生辰八字</b><small>'+signal+'</small></div><div class=pillars>'+p.map((x,i)=>'<div>'+['年柱','月柱','日柱','時柱'][i]+'<b>'+(x||'待補')+'</b></div>').join('')+'</div><small>'+detail+' · 立春換年、節氣換月、23:00 換日。</small>'
  return {pair,bz:baText(p),hour:clock?(clock.exact?time:branches[clock.k]):''}
 }
 
@@ -8067,12 +8084,13 @@ const animals=['🐭','🐮','🐯','🐰','🐲','🐍','🐴','🐏','🐵','�
 function animal(z){let i=Z.indexOf(z);return i<0?'待補':'<span class=animal><span aria-hidden=true>'+animals[i]+'</span> '+z+'</span>'}
 const trad=a=>String(a).replace(/[财伤杀劫枭长绝养临带沐炉剑头蜡杨涧钗钏灯驿腊边雳墙发松复历]/g,x=>({'财':'財','伤':'傷','杀':'殺','枭':'梟','长':'長','绝':'絕','养':'養','临':'臨','带':'帶','炉':'爐','剑':'劍','头':'頭','蜡':'蠟','杨':'楊','涧':'澗','钗':'釵','钏':'釧','灯':'燈','驿':'驛','腊':'臘','边':'邊','雳':'靂','墙':'牆','发':'發','复':'覆','历':'曆'})[x]||x)
 function viewPan(i,j){
- let m=db[i].m[j],pair=pairDate(m.cal,m.date),clock=getClock(m.hour),p=pillars(pair,clock),dlg=$('pan'),body=''
+ let m=db[i].m[j],pair=pairDate(m.cal,m.date),clock=getClock(m.hour),{p,detail}=calculate(pair,clock,m.longitude),dlg=$('pan'),body=''
  if(pair){
  let cs=p.map(v=>v?Calendars.SixtyCycle.fromName(v):null),master=cs[2].getHeavenStem(),a=c=>c.getHeavenStem(),b=c=>c.getEarthBranch(),hidden=c=>[b(c).getHideHeavenStemMain(),b(c).getHideHeavenStemMiddle(),b(c).getHideHeavenStemResidual()].filter(Boolean)
  const row=(label,fn)=>'<tr><th>'+label+'</th>'+cs.map((c,k)=>'<td>'+(c?fn(c,k):'待補')+'</td>').join('')+'</tr>',glyph=t=>'<strong class="el'+t.getElement()+'">'+t+'</strong><small>'+t.getElement()+'</small>'
- body='<div class=panInfo><div>新曆　'+pair.solar+'</div><div>農曆　'+esc(pair.moon)+'</div><div>時辰　'+(clock?(clock.exact?esc(m.hour)+' · ':'')+branches[clock.k]+(!clock.exact?'（估算）':''):'待補')+'</div><div>出生地　'+esc(m.place||'未填')+'</div></div><table class=ming><thead><tr><th>四柱</th><th>年柱</th><th>月柱</th><th>日柱</th><th>時柱</th></tr></thead><tbody>'+
- row('十神',(c,k)=>k===2?'日主':trad(master.getTenStar(a(c))))+row('天干',c=>glyph(a(c)))+row('地支',c=>glyph(b(c)))+row('藏干',c=>hidden(c).map(t=>'<div>'+t+' <small>'+trad(master.getTenStar(t))+'</small></div>').join(''))+row('地勢',c=>trad(master.getTerrain(b(c))))+row('納音',c=>trad(c.getSound()))+'</tbody></table><p class=panNote>'+(!clock?'時辰未定，日柱按當日暫列；交節日未能確定的柱將留待補充。':!clock.exact?'按所選時辰的中點估算，接近交節時請提供準確時間。':'')+'生肖以農曆正月初一分年，年柱以立春為界，兩者可能不同。<br>按東八區標準時間，23:00 換日。出生地只作記錄，未校正真太陽時。</p>'
+ let elementCounts={木:0,火:0,土:0,金:0,水:0};for(let c of cs.filter(Boolean)){elementCounts[a(c).getElement()]++;elementCounts[b(c).getElement()]++}
+ body='<div class=bar>'+Object.entries(elementCounts).map(([t,n])=>'<b class="el'+t+'">'+t+' '+n+'</b>').join('　')+'<small>已知天干地支五行計數</small></div><br><div class=panInfo><div>新曆　'+pair.solar+'</div><div>農曆　'+esc(pair.moon)+'</div><div>時辰　'+(clock?(clock.exact?esc(m.hour)+' · ':'')+branches[clock.k]+(!clock.exact?'（估算）':''):'待補')+'</div><div>出生地　'+esc(m.place||'未填')+'</div></div><table class=ming><thead><tr><th>四柱</th><th>年柱</th><th>月柱</th><th>日柱</th><th>時柱</th></tr></thead><tbody>'+
+ row('十神',(c,k)=>k===2?'日主':trad(master.getTenStar(a(c))))+row('天干',c=>glyph(a(c)))+row('地支',c=>glyph(b(c)))+row('藏干',c=>hidden(c).map(t=>'<div>'+t+' <small>'+trad(master.getTenStar(t))+'</small></div>').join(''))+row('地勢',c=>trad(master.getTerrain(b(c))))+row('納音',c=>trad(c.getSound()))+'</tbody></table><p class=panNote>'+(!clock?'時辰未定，日柱按當日暫列；交節日未能確定的柱將留待補充。':!clock.exact?'按所選時辰的中點估算，接近交節時請提供準確時間。':'')+'生肖以農曆正月初一分年，年柱以立春為界，兩者可能不同。<br>'+detail+'，23:00 換日。</p>'
  }else body='<div class=empty>請先補充完整的出生年月日（1901–2100）。<br>不清楚出生時間也可先查看已知的柱。</div>'
  dlg.innerHTML='<header><div><h2>八字排盤</h2><small>'+esc(m.name)+'　'+code(m)+'　'+animal(m.z)+'</small></div>'+btn("document.getElementById(\'pan\').close()","關閉")+'</header><div class=body>'+body+'</div><footer>'+btn('editPan('+i+','+j+')','修改生辰','primary')+'</footer>'
  dlg.showModal()
@@ -8080,5 +8098,214 @@ function viewPan(i,j){
 function editPan(i,j){$('pan').close();if(!P.open||familyPage||hi!==i||mi!==j)openRecord(i,j);member(j);$('f').elements.cal.focus()}
 
 
-db.forEach(h=>h.m.forEach(prepare));go(0,0)
+const defaults=[['祈福','祈福消災',380],['安太歲','太歲',280],['酬神','酬謝',680],['安宅','家宅',880]]
+let rates=structuredClone(defaults),dateAt=day(),monthAt=day().slice(0,7),period=monthAt,yearAt=+day().slice(0,4),chartMode=0,query='',payMode='',category='',bookingDate='',cashMonth='',wasNew=false
+try{rates=JSON.parse(localStorage.getItem(key+'-rates'))||rates;wasNew=!localStorage.getItem(key)}catch{}
+names.push('工作台','命理排盤','預約日曆','收款管理','統計報表')
+const pages=[3,0,4,2,5,1,6,7], people=()=>db.flatMap((h,i)=>h.m.map((m,j)=>({h,i,m,j}))),events=()=>db.flatMap((h,i)=>h.events.map((e,k)=>({h,i,e,k}))).sort((a,b)=>(a.e.date+a.e.time).localeCompare(b.e.date+b.e.time)),state=e=>e.state||'已完成',valid=e=>state(e)!=='已取消',fee=e=>e.cents||0,paid=e=>(e.payments||[]).reduce((v,p)=>v+p.amount,0),balance=e=>valid(e)?fee(e)-paid(e):0,money=v=>'HK$ '+(v/100).toLocaleString('en-HK',{minimumFractionDigits:v%100?2:0}),who=(h,e)=>e.ids.map(j=>h.m[j].name).join('、'),tag=t=>'<span class=tag>'+esc(t)+'</span>',empty=t=>'<div class=empty>'+esc(t)+'</div>',todayMonth=()=>day().slice(0,7),finance=e=>!valid(e)?'已取消':!fee(e)?'無應收':!balance(e)?'已收清':paid(e)?'部分收款':'未收',mLink=(i,j)=>link('openRecord('+i+','+j+')',db[i].m[j].name)
+function seedExtra(){
+ let e=db[0].events[0];Object.assign(e,{cents:38000,category:'祈福消災',payments:[{date:e.date,amount:20000,method:'現金',note:'示例'}]})
+ for(let [i,d,time,n] of [[1,0,'10:30',1],[2,0,'15:00',0],[3,3,'11:00',3],[0,7,'14:30',2]]){
+ let [title,category,price]=defaults[n];db[i].events.push({date:day(d),title,category,time,cents:price*100,state:'已預約',ids:[0,1],note:'示例預約'})}
+ let x=pairDate('新曆',day(4)),l=x.s.getLunarDay(),a=db[1].m[1];Object.assign(a,{cal:'農曆',date:'1988年'+l.getMonth()+'月'+l.getDay()+'日',hour:'午時',place:'香港'});prepare(a)
+}
+function persist(msg){numbering();let ok=storeBook();dirty=false;if(E.open)E.close();draw();if(P.open)show();if(!ok)return alert('儲存不可用，變更僅保留至重新整理。');$('msg').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',2300)}
+function amountField(k,t,v,req=true){return input(k,t,v,req,'number').replace('maxlength','min="0" max="99999999" step="0.01" maxlength')}
+function bill(i,k){
+ let h=db[i],e=h.events[k],remain=balance(e)
+ form('收款紀錄 · '+e.title,card(code(e,'S')+'　'+esc(who(h,e)),fields([['應收',money(fee(e))],['已收',money(paid(e))],['未收',money(remain)],['法事日期',esc(e.date)]])+(e.payments||[]).map(p=>'<div class="history row"><span>'+esc(p.date)+'　'+esc(p.method)+'　'+esc(p.note)+'</span><b>'+money(p.amount)+'</b></div>').join(''))+(remain>0?card('登記試用收款',grid(amountField('amount','收款金額（港元）',remain/100)+input('date','收款日期',day(),true,'date')+select('method','收款方式','現金',['現金','轉數快','銀行轉帳','其他'])+input('note','備註'))+'<small>僅作示範登記，不會發起付款。</small>'):''),o=>{
+ if(remain<=0)return cancelForm()
+ let amount=Math.round(Number(o.amount)*100);if(!(amount>0&&amount<=remain)||o.date>day())return $('err').textContent='請輸入正數且不超過未收金額，日期不得晚於今天。'
+ ;(e.payments??=[]).push({...o,amount});persist('已登記試用收款')},'bill')
+ let saveBtn=$('f').querySelector('footer .primary');if(remain<=0)saveBtn.remove();else saveBtn.textContent='確認登記'
+}
+function chooseRate(idx){let f=$('f'),[t,c,v]=rates[idx];f.elements.namedItem('title').value=t;f.elements.category.value=c;f.elements.fee.value=v;dirty=true}
+function eventForm(i){
+ let h=H(),date=bookingDate||day(),e=h.events[i]||{ids:familyPage?[]:[mi],date,state:bookingDate?'已預約':'已完成'},planned=!!bookingDate;bookingDate=''
+ let members=h.m.map((m,k)=>'<label class=pick><input type=checkbox name=ids value="'+k+'" '+(e.ids.includes(k)?'checked':'')+'> '+esc(m.name)+' · '+esc(m.rel)+'</label>').join('')
+ form(i<0?(planned?'新增預約':'登記法事'):'修改法事 · '+code(e,'S'),card('參與成員 *　'+esc(h.name),'<div class=row><small id=num>'+e.ids.length+' 人已選</small>'+btn('pickAll()','全選／取消全選')+'</div><br>'+grid(members))+card('法事安排','<div class=chips>'+rates.map(([t],n)=>btn('chooseRate('+n+')',esc(t))).join('')+'</div>'+grid(input('title','法事項目',e.title,true)+input('category','分類',e.category||'其他',true)+input('date','法事日期',e.date,true,'date')+input('time','時間',e.time||'',false,'time')+select('state','狀態',state(e),['已預約','已完成','已取消'])+amountField('fee','整場費用（港元）',fee(e)/100))+'<label>備註<textarea rows=2 name=note>'+esc(e.note)+'</textarea></label><small>快捷項目會帶入分類及整場費用。多人參與只計一次。</small>'),(o,d)=>{
+ o.ids=d.getAll('ids').map(Number);o.cents=Math.round(Number(o.fee)*100);delete o.fee
+ if(!o.ids.length)return $('err').textContent='請選擇參與成員'
+ if(o.cents<paid(e)||(!valid(o)&&paid(e)))return $('err').textContent='已收款的法事不能取消，費用不可低於已收款。'
+ if(o.state==='已預約'&&!o.time)return $('err').textContent='請選擇預約時間'
+ if(o.state==='已完成'&&o.date>day())return $('err').textContent='未來的法事請使用「已預約」。'
+ if(o.state==='已預約'&&events().some(x=>x.e!==e&&x.e.date===o.date&&x.e.time===o.time&&state(x.e)==='已預約')&&!confirm('此時段已有預約，仍要登記？'))return
+ if(i<0)h.events.push(o);else Object.assign(e,o)
+ if(page===5){dateAt=o.date;monthAt=o.date.slice(0,7)}
+ profileTab=1;persist('已儲存法事安排')
+ },'event')
+}
+function rateForm(){
+ form('常用法事及收費','<p>以下為示例港元收費，只影響之後選取的項目。</p><div id=rateRows></div>'+btn('rateRow()','＋ 新增項目'),()=>{
+ let a=Array.from($('rateRows').children,x=>[x.children[0].value.trim(),x.children[1].value.trim(),+x.children[2].value])
+ if(a.some(r=>!r[0]||!r[1])||new Set(a.map(r=>r[0])).size!==a.length)return $('err').textContent='請填妥項目及分類，項目名稱不可重複。'
+ try{localStorage.setItem(key+'-rates',JSON.stringify(a))}catch{return $('err').textContent='未能儲存設定'}
+ rates=a;persist('已儲存常用項目')})
+ rates.forEach(rateRow)
+}
+function rateRow(r=['','其他',0]){
+ $('rateRows').insertAdjacentHTML('beforeend','<div class=rate><input required aria-label="法事項目" placeholder="項目" value="'+esc(r[0])+'"><input required aria-label="分類" placeholder="分類" value="'+esc(r[1])+'"><input required aria-label="港元" min=0 step=.01 type=number value="'+r[2]+'">'+btn('dirty=true;this.parentNode.remove()','移除')+'</div>')
+}
+function whatsapp(i,j){
+ let h=db[i],m=h.m[j],n=phone(h,m).replace(/[ ()-]/g,'');if(/^\d{8}$/.test(n))n='852'+n;n=n.replace(/^\+/,'')
+ if(!/^[1-9]\d{7,14}$/.test(n))return alert('示例號碼無法聯絡。請勿輸入真實個人資料。')
+ if(confirm('用 WhatsApp 開啟 '+n+' 的對話？電話會交給 WhatsApp，不會自動傳送訊息。'))window.open('https://wa.me/'+n,'_blank','noopener,noreferrer')
+}
+function listing(head,data){return '<div class="overflow listing"><table><thead><tr>'+head.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+data.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(data.length?'':empty('暫無符合條件的紀錄'))}
+function slot(x){let {h,e,i,k}=x;return '<div class="row history"><div><b>'+esc(e.time||'時間待定')+'　'+esc(e.title)+'</b>　'+tag(state(e))+'<p>'+esc(who(h,e))+'</p></div>'+btn('startEvent('+i+','+k+')','查看安排')+'</div>'}
+function anniversary(){
+ let out=[],moonDays=[]
+ for(let d=0;d<=30;d++){let date=day(d),l=pairDate('新曆',date).s.getLunarDay();moonDays.push({date,month:l.getLunarMonth().getMonthWithLeap(),d:l.getDay()})}
+ for(let {h,m,i,j} of people()){
+ let l=pairDate(m.cal,m.date)?.s.getLunarDay();if(!l)continue
+ for(let a of moonDays)if(a.month===l.getLunarMonth().getMonthWithLeap()&&a.d===l.getDay())out.push([a.date,mLink(i,j),'農曆生日',btn('startFollow('+i+','+j+')','跟進')])}
+ for(let {h,e,i,k} of events())if(state(e)==='已完成')for(let a of moonDays)if(e.date.slice(5)===a.date.slice(5)&&a.date>e.date)out.push([a.date,esc(who(h,e)),esc(e.title)+'周年',link('startEvent('+i+','+k+')','查閱')])
+ return out.sort((a,b)=>a[0].localeCompare(b[0]))
+}
+function dashboard(){
+ let a=events().filter(x=>valid(x.e)),next=a.filter(x=>x.e.date>day()&&state(x.e)==='已預約'),tasks=people().filter(x=>due(x.m)&&due(x.m)<=day()).sort((a,b)=>due(a.m).localeCompare(due(b.m)))
+ return '<div class=boards>'+card('今日安排　'+day(),a.filter(x=>x.e.date===day()).map(slot).join('')||empty('今天未有安排'))+card('今日及逾期跟進',tasks.map(({m,i,j})=>'<div class="row history"><div>'+mLink(i,j)+'　'+pill(m)+'<p>'+esc(last(m).note)+'</p></div>'+btn('startFollow('+i+','+j+')','記錄回訪')+'</div>').join('')||empty('沒有到期跟進'))+card('近期預約',next.slice(0,6).map(x=>'<small>'+x.e.date+'</small>'+slot(x)).join('')||empty('暫無預約'))+card('未來 30 天 · 生日與法事周年',listing(['日期','顧客','事項','操作'],anniversary())+'<small>生日按相同農曆月日（含閏月），法事周年按新曆月日。</small>')+'</div>'
+}
+function reserve(){bookingDate=dateAt;findPerson()}
+function shiftMonth(delta){let a=new Date(monthAt+'-01T12:00Z');a.setUTCMonth(a.getUTCMonth()+delta);if(a.getUTCFullYear()<1901||a.getUTCFullYear()>2100)return;monthAt=a.toISOString().slice(0,7);dateAt=monthAt+'-01';draw()}
+function calendar(){
+ let a=events().filter(x=>valid(x.e)),first=new Date(monthAt+'-01T12:00Z'),start=first.getUTCDay(),n=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate(),grid=[...'日一二三四五六'].map(x=>'<b>'+x+'</b>').join('')+'<div></div>'.repeat(start)
+ for(let i=1;i<=n;i++){let d=monthAt+'-'+pad2(i),ev=a.filter(x=>x.e.date===d),moon=pairDate('新曆',d)?.moon.split('年').pop()||''
+ grid+=btn('dateAt=this.value;draw()', '<b>'+i+'</b><small>'+(moon.endsWith('初一')?moon.slice(0,-2):moon.split('月').pop())+'</small>'+(ev.length?'<span>'+ev.length+' 場</span>':''),(dateAt===d?'on ':'')+(d===day()?'now':'')).replace('<button','<button value="'+d+'" aria-label="'+d+'"')}
+ return '<div class="boards calendar">'+card('法事月曆','<div class=row>'+btn('shiftMonth(-1)','‹ 上月')+'<b>'+monthAt+'</b>'+btn('shiftMonth(1)','下月 ›')+'</div><div class=month>'+grid+'</div>')+card(dateAt+'　'+(pairDate('新曆',dateAt)?.moon||''),btn('reserve()','＋ 新增預約','primary')+(a.filter(x=>x.e.date===dateAt).map(slot).join('')||empty('此日未有安排')))+'</div>'
+}
+
+
+function totals(a){return [a.reduce((v,x)=>v+fee(x.e),0),a.reduce((v,x)=>v+paid(x.e),0),a.reduce((v,x)=>v+balance(x.e),0)]}
+function monthInput(v,action){return '<label>月份 <input type=month value="'+esc(v)+'" onchange="'+action+'"></label>'}
+function findField(){return '<input id=findbar type=search aria-label="搜尋名單" placeholder="搜尋顧客、電話或項目" value="'+esc(query)+'" oninput="query=this.value;redrawSearch()">'}
+function redrawSearch(){let old=$('findbar'),pos=old.selectionStart;extra();$('findbar').focus();$('findbar').setSelectionRange(pos,pos)}
+function cash(){
+ let a=events().filter(({h,e})=>valid(e)&&e.date.startsWith(cashMonth)&&(!payMode||finance(e)===payMode)&&norm([who(h,e),e.title,h.phone,code(e,'S'),...e.ids.map(j=>h.m[j].tel)].join(' ')).includes(norm(query)))
+ let head=['編號','日期','項目','參與人','應收','已收','未收','狀態']
+ expData=[head,...a.map(({h,e})=>[code(e,'S'),e.date,e.title,who(h,e),fee(e)/100,paid(e)/100,balance(e)/100,finance(e)])]
+ return card('按法事日期查帳 · 港元','<div class=bar>'+findField()+monthInput(cashMonth,'cashMonth=this.value;draw()')+pick('收款狀態',[['','全部狀態'],...['未收','部分收款','已收清','無應收'].map(x=>[x,x])],payMode,'payMode=this.value;draw()')+btn('go(6)','重設')+'</div><div class=totals>'+totals(a).map((v,i)=>'<span>'+['應收','已收','未收'][i]+' <b>'+money(v)+'</b></span>').join('')+'</div>'+listing([...head,'操作'],a.map(({h,i,k,e})=>[code(e,'S'),e.date,link('startEvent('+i+','+k+')',e.title),esc(who(h,e)),money(fee(e)),money(paid(e)),money(balance(e)),tag(finance(e)),btn('bill('+i+','+k+')',balance(e)?'登記收款':'收款紀錄')]))+'<small>不計已取消法事。每筆收款的實收日期可在統計報表查閱。</small>')
+}
+function reports(){
+ let a=events().filter(x=>valid(x.e)),b=a.filter(x=>x.e.date.startsWith(period)),byTitle=new Map(),pays=[]
+ for(let x of b){let k=x.e.title;if(!byTitle.has(k))byTitle.set(k,[]);byTitle.get(k).push(x)}
+ for(let {h,e} of a)for(let r of e.payments||[])if(r.date.startsWith(period))pays.push([r.date,code(e,'S'),e.title,who(h,e),r.method,r.amount/100,r.note])
+ pays.sort((x,y)=>y[0].localeCompare(x[0]))
+ let head=['法事項目','場次','人次','應收','已收','未收'],ph=['收款日','編號','項目','參與人','方式','金額','備註'],data=[...byTitle].map(([t,v])=>[t,v.length,v.reduce((n,x)=>n+x.e.ids.length,0),...totals(v).map(x=>x/100)])
+ let zs=[...Z,'待補'].map(z=>[z,people().filter(x=>(x.m.z||'待補')===z).length])
+ expData=[['統計月份',period||'全部'],['家庭總數',db.filter(h=>!h.solo).length],['個人總數',people().length],['生肖','人數'],...zs,[],head,...data,[],ph,...pays]
+ return card('統計範圍 · 港元','<div class=bar>'+monthInput(period,'period=this.value;draw()')+btn("period=todayMonth();draw()",'本月')+btn("period=String();draw()",'全部月份')+'</div><div class=totals><span>按收款日實收 <b>'+money(Math.round(pays.reduce((v,r)=>v+r[5],0)*100))+'</b></span><span>按法事日應收 <b>'+money(totals(b)[0])+'</b></span><span>完成場次 <b>'+b.filter(x=>state(x.e)==='已完成').length+'</b></span></div>')+
+ '<div class=boards>'+card('顧客生肖分佈 · 全部個人','<div class=signs>'+zs.filter(x=>x[1]).map(([z,n])=>'<div>'+animal(z)+'　<b>'+n+' 人</b></div>').join('')+'</div>')+card('法事項目 · 按法事日期',listing(head,data.map(r=>r.map((v,i)=>i<3?esc(v):money(v*100)))))+'</div>'+card('收款明細 · 按收款日期',listing(ph,pays.map(r=>r.map((v,i)=>i===5?money(Math.round(v*100)):esc(v)))))
+}
+function tai(z,y){
+ let a=(y-4)%12,b=Z.indexOf(z);if(b<0)return ''
+ let d=(b-a+12)%12,r=[]
+ if(!d)r.push('值');if(d===6)r.push('沖');if((a+b)%12===7)r.push('害');if([[0,9],[1,4],[2,11],[3,6],[5,8],[7,10]].some(p=>p.includes(a)&&p.includes(b)&&a!==b))r.push('破')
+ if((a===b&&[4,6,9,11].includes(a))||(a!==b&&[[0,3],[2,5,8],[1,7,10]].some(p=>p.includes(a)&&p.includes(b))))r.push('刑')
+ return r.join('、')
+}
+function charts(){
+ let a=people().filter(({h,m})=>(!chartMode||tai(m.z,yearAt))&&norm([m.name,h.phone,m.tel,m.z,code(m)].join(' ')).includes(norm(query)))
+ let head=['姓名','生肖',chartMode?'太歲關係':'所屬家庭','出生日期','時辰','四柱','聯絡電話']
+ expData=[head,...a.map(({h,m})=>[m.name,m.z,chartMode?tai(m.z,yearAt):h.solo?'—':family(h),m.date?(m.cal||'新曆')+m.date:'',m.hour,m.bz,phone(h,m)])]
+ return card('命理名單　'+a.length+' 人','<div class=bar>'+btn('chartMode=0;draw()','全部顧客',chartMode?'':'on')+btn('chartMode=1;draw()','犯太歲名單',chartMode?'on':'')+findField()+(chartMode?pick('農曆年份',Array.from({length:21},(_,i)=>{let y=+day().slice(0,4)-10+i;return [y,y+' '+Z[(y-4)%12]+'年']}),yearAt,'yearAt=+this.value;draw()'):'')+'</div><br>'+listing([...head,'操作'],a.map(({h,m,i,j},n)=>[mLink(i,j),animal(m.z),...expData[n+1].slice(2).map(v=>esc(v||'待補')),btn('viewPan('+i+','+j+')','八字排盤')]))+'<small>太歲按所選農曆年與登記生肖的值、沖、刑、害、破篩選，供師傅覆核。生肖未填者不列入。</small>')
+}
+function solarAdjust(pair,clock,longitude){
+ if(!pair||!clock||longitude==null||longitude===''||!Number.isFinite(+longitude))return null
+ let ts=Date.parse(pair.solar+'T00:00Z')+(clock.h*60+clock.m)*60000,y=pair.s.getYear(),start=Date.UTC(y,0,1),g=2*Math.PI*(ts-start-43200000)/(Date.UTC(y+1,0,1)-start)
+ let delta=4*(+longitude-120)+229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g))
+ let d=new Date(ts+Math.round(delta)*60000),date=d.toISOString().slice(0,10),t=d.toISOString().slice(11,16),adj=pairDate('新曆',date)
+ if(!adj)return null
+ return {pair:adj,clock:getClock(t),desc:'真太陽時估算 '+date+' '+t+'（'+Math.round(delta)+' 分鐘）'}
+}
+function calculate(pair,clock,lng){
+ let adj=solarAdjust(pair,clock,lng),p=pillars(pair,clock)
+ if(adj){let q=pillars(adj.pair,adj.clock);p[2]=q[2];p[3]=q[3]}
+ return {p,detail:adj?.desc||'東八區標準時間'}
+}
+let expData=[]
+function extra(){
+ $('extra').innerHTML=[dashboard,charts,calendar,cash,reports][page-3]()
+ $('actions').innerHTML=page===3?btn('go(5)','查看月曆')+btn('dateAt=day();reserve()','＋ 新增預約','primary'):page===5?btn('dateAt=day();monthAt=todayMonth();draw()','今天')+btn('rateForm()','項目收費'):btn('excel(expData)','匯出 Excel')+(page===4?btn('printData(expData)','列印名單'):page===6?btn('rateForm()','項目收費'):'')
+}
+
+
+function saveFile(data,name,type){
+ let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+function zipFiles(files){
+ let enc=new TextEncoder(),offset=0,parts=[],dir=[],size=0
+ function pack(values){let bytes=[];for(let [v,w] of values)for(let i=0;i<w;i++)bytes.push(v>>>(8*i)&255);return Uint8Array.from(bytes)}
+ for(let [path,text] of Object.entries(files)){
+ let n=enc.encode(path),d=enc.encode(text),crc=-1
+ for(let x of d){crc^=x;for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ let common=[[20,2],[0,2],[0,2],[0,2],[33,2],[~crc,4],[d.length,4],[d.length,4],[n.length,2],[0,2]]
+ let head=pack([[0x04034b50,4],...common]),central=pack([[0x02014b50,4],[20,2],...common,[0,2],[0,2],[0,2],[0,4],[offset,4]])
+ parts.push(head,n,d);dir.push(central,n);offset+=head.length+n.length+d.length;size+=central.length+n.length
+ }
+ return new Blob([...parts,...dir,pack([[0x06054b50,4],[0,4],[dir.length/2,2],[dir.length/2,2],[size,4],[offset,4],[0,2]])])
+}
+function excel(data){
+ let ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',main=ns+'spreadsheetml/2006/main',rels=(t,path)=>'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+t+'" Target="'+path+'"/></Relationships>'
+ let zip=zipFiles({'[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>','_rels/.rels':rels('officeDocument','xl/workbook.xml'),'xl/_rels/workbook.xml.rels':rels('worksheet','worksheets/sheet1.xml'),'xl/workbook.xml':'<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets><sheet name="合家簿" sheetId="1" r:id="rId1"/></sheets></workbook>','xl/worksheets/sheet1.xml':'<worksheet xmlns="'+main+'"><cols><col min="1" max="30" width="24" customWidth="1"/></cols><sheetData>'+data.map((r,i)=>'<row r="'+(i+1)+'">'+r.map(x=>typeof x==='number'?'<c><v>'+x+'</v></c>':'<c t="inlineStr"><is><t>'+esc(x??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>'})
+ saveFile(zip,names[page]+'-'+day()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+}
+function selectedRows(){return rows.filter(r=>!chosen.size||chosen.has(r.id))}
+function exportSheet(){excel([cols,...selectedRows().map(r=>r.data)].map(a=>visible.map(i=>a[i]??'')))}
+function printData(data){
+ if(data.length<2)return alert('請先選擇有資料的名單。')
+ $('paper').innerHTML='<h2>合家簿 · '+names[page]+'</h2><p>'+day()+'　共 '+(data.length-1)+' 筆</p>'+listing(data[0].map(esc),data.slice(1).map(r=>r.map(v=>esc(v||'—'))))
+ window.print()
+}
+function printSelected(){
+ let list=selectedRows(),out=[['項目','姓名','生肖','出生日期','時辰','八字','地址']]
+ function add(h,m,t){out.push([t,m.name,m.z,m.date?(m.cal||'新曆')+m.date:'',m.hour,m.bz,m.addr||h.addr])}
+ for(let r of list)if(page===2){let item=events().find(x=>code(x.e,'S')===r.id);if(item)item.e.ids.forEach(j=>add(item.h,item.h.m[j],item.e.date+' '+item.e.title))}
+ else {let item=people().find(x=>code(x.m)===r.id);if(item)add(item.h,item.m,'個人')}
+ printData(out)
+}
+const template=['家庭名稱','姓名','關係','聯絡電話','地址','出生曆法','出生日期','時辰','生肖','出生地']
+function templateFile(){saveFile('\ufeff'+template.join(',')+'\r\n示例家庭,示例甲,本人,6XXX0001,沙田,新曆,1990-08-08,午時,,香港\r\n示例家庭,示例乙,妹妹,,,農曆,1992年三月初八,辰時,,香港','顧客匯入範本.csv','text/csv')}
+function csvRows(t){
+ let a=[],r=[],v='',q=false
+ for(let i=0;i<t.length;i++){let c=t[i]
+ if(c==='"'){if(q&&t[i+1]==='"'){v+='"';i++}else q=!q}
+ else if(!q&&c===','){r.push(v.trim());v=''}
+ else if(!q&&c==='\n'){r.push(v.trim());if(r.some(Boolean))a.push(r);v='';r=[]}
+ else v+=c}
+ if(q)throw Error('引號未成對');return a
+}
+function importForm(){
+ let batch=null
+ form('批量匯入顧客',btn('templateFile()','下載 CSV 範本')+'<p class=panNote>請用 Excel 儲存為 UTF-8 CSV。每個新家庭首列關係填「本人」，其他成員沿用相同家庭名稱。家庭名稱留空可建立獨立個人。只接受虛構資料，已有家庭請從列表添加成員。</p><input id=batch type=file accept=".csv" required><div id=preview></div>',()=>{
+ if(!batch)return $('err').textContent='請先選擇並核對檔案。'
+ if(!confirm('確認新增 '+batch.reduce((n,h)=>n+h.m.length,0)+' 個人檔案？'))return
+ let old=db;db=db.concat(batch);numbering();if(!storeBook()){db=old;return $('err').textContent='未能儲存，沒有匯入。'}
+ dirty=false;E.close();go(0,1)
+ })
+ $('batch').onchange=async function(){
+ let file=this.files[0];batch=null;$('preview').textContent='';if(!file)return
+ try{
+ if(file.size>1000000)throw Error('檔案限 1 MB')
+ let text=await file.text();if(this.files[0]!==file||!E.open)return
+ let [head,...lines]=csvRows(text.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n')+'\n')
+ if(head?.join('|')!==template.join('|')||!lines.length||lines.length>500)throw Error('請按範本欄位順序填寫 1 至 500 行')
+ let result=[],map=new Map(),seen=new Set(people().map(({h,m})=>norm(m.name+phone(h,m))))
+ lines.forEach((line,i)=>{
+ let [label,name,rel,tel,addr,cal,date,hour,z,place]=line,old=label&&map.get(label),fail=msg=>{throw Error('第 '+(i+2)+' 行：'+msg)}
+ if(line.length!==10||!name||(!old&&!tel)||label&&(!rel||!old&&rel!=='本人'||old&&rel==='本人'))fail('請核對欄位、姓名、主要聯絡人及關係')
+ if(label&&db.some(h=>!h.solo&&family(h)===label))fail('家庭已存在')
+ let id=norm(name+(tel||old.phone));if(seen.has(id))fail('姓名及電話重複');seen.add(id)
+ if(cal&&!['新曆','農曆'].includes(cal)||date&&!pairDate(cal,date)||z&&!Z.includes(z)||hour&&!getClock(hour))fail('請核對曆法、日期、生肖或時辰')
+ let m={name,rel:rel||'本人',tel:old?tel:'',addr:old?addr:'',cal:cal||'新曆',date,hour,z,place};prepare(m)
+ if(old)old.m.push(m);else{let h={label,name,phone:tel,addr,solo:!label,m:[m],events:[]};result.push(h);if(label)map.set(label,h)}
+ })
+ batch=result;$('preview').innerHTML='<p>已核對 '+lines.length+' 人，以下預覽首 10 人。</p>'+listing(head.slice(0,4),lines.slice(0,10).map(r=>r.slice(0,4).map(esc)))
+ }catch(e){$('err').textContent=e.message}
+ }
+}
+
+
+if(wasNew){seedExtra();numbering();storeBook()}
+db.forEach(h=>h.m.forEach(prepare));go(3,0)
 </script></html>
