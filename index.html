@@ -50,6 +50,30 @@ body>header{grid-template-columns:auto minmax(0,1fr) auto;gap:20px;background-si
 
 @media(max-width:520px){.brand{display:none!important}.month small{font-size:10px;white-space:normal;line-height:1.15}.month button{padding-inline:0}body>header .bar{gap:4px}body>header b{white-space:nowrap}.panNote{overflow-wrap:anywhere}.month span{font-size:10px}#brief small{font-size:11px}}
 @media(max-width:360px){#warning{max-width:98px}body>header b{font-size:14px}body>header i{padding:3px 5px}#menu button{font-size:13px}}
+
+.monthControl,.reportTools{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.monthControl input[type=month]{margin:0;width:164px;min-width:0;height:36px;padding:4px 10px}
+.reportTools button{height:36px;min-width:74px}
+.reportTools .on{background:var(--wine);color:white;border-color:var(--wine)}
+.reportTools small{margin-left:auto}
+.reportStats,.reportPair,.distribution{display:grid;gap:14px}
+.reportStats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;font-variant-numeric:tabular-nums}
+.reportStats>div{background:#faf5eb;border:1px solid #ebdeca;border-radius:8px;padding:14px 18px;display:grid;gap:5px;align-content:start}
+.reportStats b{color:var(--wine);font-size:clamp(20px,1.8vw,29px);line-height:1.35;overflow-wrap:anywhere}
+.reportStats>div:first-child b{color:#26614e}
+.reportStats>div:nth-child(3) b{color:#97500f}
+.reportPair{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.reportPair>.card{min-width:0}
+.reportPage .listing{margin:0}
+.reportPair td:not(:first-child),.reportPair th:not(:first-child),.reportPage>.card:last-child :is(td,th):nth-child(6){text-align:right;font-variant-numeric:tabular-nums}
+.distribution{grid-template-columns:1fr 1fr;gap:10px 20px}
+.distribution>div{display:flex;gap:9px;align-items:center;white-space:nowrap}
+.distribution i{background:#f3ebdf;flex:1;height:7px;border-radius:6px}
+.distribution u{display:block;height:100%;background:#bc8450;border-radius:6px}
+@media(max-width:1100px){.reportPair{grid-template-columns:100%}.reportStats>div{padding:12px}.reportStats{gap:10px}}
+@media(max-width:830px){.reportStats{grid-template-columns:repeat(2,minmax(0,1fr))}.reportTools{gap:7px}.reportTools small{display:none}}
+@media(max-width:530px){.reportTools .monthControl{flex:1;min-width:0;gap:4px}.reportTools .monthControl input{width:100%;padding:2px 4px;font-size:14px}.reportTools button{min-width:0;padding:4px 8px}.reportStats{gap:7px;margin-top:10px}.reportStats>div{padding:10px 8px}.reportStats small{font-size:11px}.reportStats b{font-size:18px}.distribution{gap:9px}.distribution>div{gap:5px}.reportTools{gap:4px}}
+@media(max-width:355px){.reportTools button{font-size:12px;padding:4px}.reportStats b{font-size:16px}}
 </style>
 <header><div class=bar><b><i>合</i>合家簿</b><small class=brand>法事管理</small></div><nav id=menu aria-label="主要導航"></nav><div class=bar><span id=warning>試用版 · 僅限虛構資料<br>變更只存於此瀏覽器</span><button onclick="resetBook()">還原示例</button></div></header>
 <main><div class=panel id=brief></div><div class="row heading"><div><small id=crumb></small><h2 id=heading></h2></div><div class=bar id=actions></div></div>
@@ -7870,7 +7894,7 @@ function summary(){
  $('brief').innerHTML=['家庭總數','個人總數','今日及逾期跟進','本月法事'].map((t,k)=>btn('jump('+k+')','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="'+icon[k]+'"/></svg><span><small>'+t+'</small><b>'+totals[k]+'</b><span class=unit>'+['戶','人','人','場'][k]+'</span></span><span class=arrow>›</span>')).join('')
 }
 function draw(){
-summary()
+$('brief').hidden=page===7;summary()
 
 $('menu').innerHTML=pages.map(i=>btn('go('+i+')',names[i],page===i?'active':'')).join('')
 $('menu').querySelector('.active').setAttribute('aria-current','page');$('crumb').textContent='首頁 / '+names[page];$('heading').textContent=names[page]
@@ -8177,7 +8201,7 @@ function calendar(){
 
 
 function totals(a){return [a.reduce((v,x)=>v+fee(x.e),0),a.reduce((v,x)=>v+paid(x.e),0),a.reduce((v,x)=>v+balance(x.e),0)]}
-function monthInput(v,action){return '<label>月份 <input type=month value="'+esc(v)+'" onchange="'+action+'"></label>'}
+function monthInput(v,action){return '<label class=monthControl>月份 <input type=month value="'+esc(v)+'" onchange="'+action+'"></label>'}
 function findField(){return '<input id=findbar type=search aria-label="搜尋名單" placeholder="搜尋顧客、電話或項目" value="'+esc(query)+'" oninput="query=this.value;redrawSearch()">'}
 function redrawSearch(){let old=$('findbar'),pos=old.selectionStart;extra();$('findbar').focus();$('findbar').setSelectionRange(pos,pos)}
 function cash(){
@@ -8193,9 +8217,15 @@ function reports(){
  pays.sort((x,y)=>y[0].localeCompare(x[0]))
  let head=['法事項目','場次','人次','應收','已收','未收'],ph=['收款日','編號','項目','參與人','方式','金額','備註'],data=[...byTitle].map(([t,v])=>[t,v.length,v.reduce((n,x)=>n+x.e.ids.length,0),...totals(v).map(x=>x/100)])
  let zs=[...Z,'待補'].map(z=>[z,people().filter(x=>(x.m.z||'待補')===z).length])
- expData=[['統計月份',period||'全部'],['家庭總數',db.filter(h=>!h.solo).length],['個人總數',people().length],['生肖','人數'],...zs,[],head,...data,[],ph,...pays]
- return card('統計範圍 · 港元','<div class=bar>'+monthInput(period,'period=this.value;draw()')+btn("period=todayMonth();draw()",'本月')+btn("period=String();draw()",'全部月份')+'</div><div class=totals><span>按收款日實收 <b>'+money(Math.round(pays.reduce((v,r)=>v+r[5],0)*100))+'</b></span><span>按法事日應收 <b>'+money(totals(b)[0])+'</b></span><span>完成場次 <b>'+b.filter(x=>state(x.e)==='已完成').length+'</b></span></div>')+
- '<div class=boards>'+card('顧客生肖分佈 · 全部個人','<div class=signs>'+zs.filter(x=>x[1]).map(([z,n])=>'<div>'+animal(z)+'　<b>'+n+' 人</b></div>').join('')+'</div>')+card('法事項目 · 按法事日期',listing(head,data.map(r=>r.map((v,i)=>i<3?esc(v):money(v*100)))))+'</div>'+card('收款明細 · 按收款日期',listing(ph,pays.map(r=>r.map((v,i)=>i===5?money(Math.round(v*100)):esc(v)))))
+ let paidIn=pays.reduce((n,r)=>n+Math.round(r[5]*100),0),[charge,,owed]=totals(b),done=b.filter(x=>state(x.e)==='已完成').length
+ let metrics=[['實收金額',paidIn,'按收款日 · '+pays.length+' 筆收款'],['應收金額',charge,'按法事日 · '+b.length+' 場'],['尚未收取',owed,'按法事日 · '+b.filter(x=>balance(x.e)>0).length+' 場未清'],['已完成法事',done,'已預約 '+(b.length-done)+' 場']]
+ expData=[['統計月份',period||'全部'],...metrics.map(([k,v,d],i)=>[k,i===3?v:v/100,d]),[],['家庭總數',db.filter(h=>!h.solo).length],['個人總數',people().length],['生肖','人數'],...zs,[],head,...data,[],ph,...pays]
+ let tools='<div class="reportTools">'+monthInput(period,'period=this.value;draw()')+btn("period=todayMonth();draw()",'本月',period===todayMonth()?'on':'')+btn("period=String();draw()",'全部月份',!period?'on':'')+'<small>金額單位 · 港元</small></div>'
+ let stats='<div class="reportStats">'+metrics.map(([label,v,detail],i)=>'<div><span>'+label+'</span><b>'+(i===3?v+' 場':money(v))+'</b><small>'+detail+'</small></div>').join('')+'</div>'
+ let signs=zs.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...signs.map(x=>x[1]))
+ let distribution='<div class="distribution">'+signs.map(([z,n])=>'<div>'+animal(z)+'<i><u style="width:'+100*n/max+'%"></u></i><span>'+n+' 人</span></div>').join('')+'</div>'
+ return '<div class="reportPage">'+card('統計範圍　'+(period?period.replace('-',' 年 ')+' 月':'全部月份'),tools+stats)+
+ '<div class="reportPair">'+card('法事項目 · 按法事日期',listing(head,data.map(r=>r.map((v,i)=>i<3?esc(v):money(Math.round(v*100))))))+card('顧客生肖分佈 · 全部 '+people().length+' 人',distribution)+'</div>'+card('收款明細 · 按收款日期',listing(ph,pays.map(r=>r.map((v,i)=>i===5?money(Math.round(v*100)):esc(v)))))+'</div>'
 }
 function tai(z,y){
  let a=(y-4)%12,b=Z.indexOf(z);if(b<0)return ''
