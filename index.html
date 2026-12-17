@@ -14,6 +14,7 @@ dialog{background:#faf7ef}dialog header h2{display:flex;align-items:center;gap:1
 @media(max-width:700px){body>header,dialog header{background-position:center;background-size:0,cover}#editor .body{padding:12px}#editor .grid,#relation:has(p){grid-template-columns:1fr;gap:10px}#editor .birthgrid{grid-template-columns:1fr 1fr}#editor .birthgrid>label:nth-child(3){grid-column:1/-1}#datebox{grid-column:1/-1;grid-row:2}#editor .birthgrid>label:nth-child(4){grid-row:1;grid-column:2}.card .pad{padding:12px}.types,.join{gap:5px}.types button,.join button{font-size:13px;padding:6px 8px;min-width:0;flex:auto}.types small{display:none}.types b{font-size:13px;margin-right:1px}#editor footer{padding:10px 12px}#editor.create,#editor.member{width:100%;height:100dvh;max-height:100dvh;border-radius:0}#editor footer .space{display:block}#editor .card{margin-bottom:10px}#editor header h2{font-size:19px}}
 
 
+.familyActions{display:flex;align-items:center;gap:14px}.familyActions button{white-space:nowrap}.birthgrid .half{grid-column:span 2}#editor .birthgrid #hint{color:#754521}#msg:not(:empty){background:#70251e}@media(max-width:700px){.familyActions{gap:10px}.birthgrid .half{grid-column:1/-1}}
 </style>
 <header><div class=bar><button aria-label="收合選單" onclick="document.body.classList.toggle('collapsed')">☰</button><b><i>合</i>合家簿</b><small class=brand>法事管理</small></div><div class=bar><span id=warning>試用版 · 僅限虛構資料<br>變更只存於此瀏覽器</span><button onclick="resetBook()">還原示例</button></div></header>
 <nav id=menu></nav><main><div class="row heading"><div><small id=crumb></small><h2 id=heading></h2></div><div class=bar id=actions></div></div>
@@ -57,12 +58,12 @@ $('tabs').innerHTML=page?'':['家庭檔案','個人檔案'].map((x,i)=>btn('go(0
 $('q').placeholder=page===2?'搜尋項目、顧客、日期':'搜尋顧客、編號、電話'
 let s=norm($('q').value),match=(...keys)=>keys.some(v=>norm(String(v||'')).includes(s)),person=(i,j)=>link('openRecord('+i+','+j+')',db[i].m[j].name),home=i=>link('openRecord('+i+')',family(db[i])),recent=m=>due(m)||'',add=(id,data,html={},action='')=>rows.push({id,data,html,action})
 rows=[]
-cols=page===2?['法事編號','法事日期','法事項目','參與成員','所屬家庭','備註']:page===1?['檔案編號','顧客姓名','所屬家庭','聯絡電話','最近聯絡','跟進內容','下次跟進']:kind?['檔案編號','顧客姓名','生肖','所屬家庭','關係','聯絡電話','出生日期','時辰','八字','地址']:['檔案編號','家庭名稱','主要聯絡人','聯絡電話','家庭成員','地址','下次跟進']
+cols=page===2?['法事編號','法事日期','法事項目','參與成員','所屬家庭','備註']:page===1?['檔案編號','顧客姓名','所屬家庭','聯絡電話','最近聯絡','跟進內容','下次跟進']:kind?['檔案編號','顧客姓名','生肖','所屬家庭','關係','聯絡電話','出生日期','時辰','出生地','八字','地址']:['檔案編號','家庭名稱','主要聯絡人','聯絡電話','家庭成員','地址','下次跟進']
 db.forEach((h,i)=>{
 let fam=h.solo?'':family(h),hc=code(h,'F'),base=[fam,h.phone,h.addr,...(h.solo?[]:[hc])],ms=h.m.filter(m=>(!z||z===m.z)&&match(...base,m.name,m.tel,m.addr,code(m)));
-if(!page&&!kind&&!h.solo&&ms.length){let next=h.m.filter(due).sort((a,b)=>due(a).localeCompare(due(b)))[0];add(hc,[hc,fam,h.name,h.phone,ms.map(m=>m.name+(z?' · '+m.rel:'')).join('、'),h.addr,next?due(next):''],{1:home(i),4:ms.map(m=>person(i,h.m.indexOf(m))+(z?' ('+esc(m.rel)+')':'')).join('、'),6:next?pill(next):'—'},btn('quickEvent('+i+',0,true)','登記法事'))}
+if(!page&&!kind&&!h.solo&&ms.length){let next=h.m.filter(due).sort((a,b)=>due(a).localeCompare(due(b)))[0];add(hc,[hc,fam,h.name,h.phone,ms.map(m=>m.name+(z?' · '+m.rel:'')).join('、'),h.addr,next?due(next):''],{1:home(i),4:ms.map(m=>person(i,h.m.indexOf(m))+(z?' ('+esc(m.rel)+')':'')).join('、'),6:next?pill(next):'—'},'<div class=familyActions>'+btn('rowMember('+i+',false)','＋ 新增成員','link')+btn('rowMember('+i+',true)','關聯已有個人','link')+btn('quickEvent('+i+',0,true)','登記法事')+'</div>')}
 h.m.forEach((m,j)=>{let id=code(m),l=last(m),d=recent(m),rel=h.solo?'':m.rel;
-if(!page&&kind&&ms.includes(m)&&(!scope||(scope==='未關聯')===!!h.solo))add(id,[id,m.name,m.z,fam,rel,phone(h,m),m.date?(m.cal||'新曆')+' '+m.date:'',m.hour,m.bz,m.addr||h.addr],{1:person(i,j),2:m.z?'<span class=tag>'+esc(m.z)+'</span>':'待補',3:h.solo?link('startLink('+i+')','＋ 關聯家庭'):home(i)},btn('quickEvent('+i+','+j+',false)','登記法事'))
+if(!page&&kind&&ms.includes(m)&&(!scope||(scope==='未關聯')===!!h.solo))add(id,[id,m.name,m.z,fam,rel,phone(h,m),m.date?(m.cal||'新曆')+' '+m.date:'',m.hour,m.place,m.bz,m.addr||h.addr],{1:person(i,j),2:m.z?'<span class=tag>'+esc(m.z)+'</span>':'待補',3:h.solo?link('startLink('+i+')','＋ 關聯家庭'):home(i)},btn('quickEvent('+i+','+j+',false)','登記法事'))
 if(page===1&&l&&match(...base,m.name,m.tel,id,l.note)&&(!scope||scope==='到期'&&d&&d<=day()||scope==='待跟進'&&d||scope==='已完成'&&!d))add(id,[id,m.name,fam,phone(h,m),l.date,l.note,d],{1:person(i,j),2:h.solo?'—':home(i),6:pill(m)},btn('startFollow('+i+','+j+')','跟進'))
 })
 if(page===2)h.events.forEach((e,k)=>{let id=code(e,'S');if(match(...base,id,e.date,e.title,e.note,...e.ids.flatMap(j=>[h.m[j].name,h.m[j].tel])))add(id,[id,e.date,e.title,e.ids.map(j=>h.m[j].name).join('、'),fam,e.note],{3:e.ids.map(j=>person(i,j)).join('、'),4:h.solo?'—':home(i)},btn('startEvent('+i+','+k+')','修改'))})
@@ -92,7 +93,7 @@ let h=H(),m=M(),fam=familyPage,title=fam?family(h):m.name,events=h.events.map((e
 let info=fam?[['家庭名稱',esc(family(h))],['主要聯絡人',link('openRecord(hi,0)',h.name)],['家庭電話',esc(h.phone)],['家庭地址',esc(h.addr||'待補')]]:[['顧客姓名',esc(m.name)],['聯絡電話',esc(phone(h,m))+(mi&&!m.tel?'（共用）':'')],['所屬家庭',h.solo?link('startLink(hi)','＋ 關聯家庭'):link('openRecord(hi)',family(h))],['家庭關係',esc(h.solo?'—':m.rel)],['聯絡人',esc(h.name)],['地址',esc(m.addr||h.addr||'待補')]]
 let basic=card('基本資料',fields(info))
 if(fam)basic+=card('家庭成員　'+h.m.length+' 人','<div class=bar>'+btn('newPersonal(hi)','＋ 新增成員')+btn('attachExisting()','關聯已有個人')+'</div><br><div class=overflow><table><thead><tr><th>顧客姓名</th><th>關係</th><th>生肖</th><th>生辰</th><th>聯絡電話</th></tr></thead><tbody>'+h.m.map((p,j)=>'<tr><td>'+link('openRecord(hi,'+j+')',p.name)+'</td><td>'+esc(p.rel)+'</td><td>'+esc(p.z||'待補')+'</td><td>'+birth(p)+'</td><td>'+esc(phone(h,p))+'</td></tr>').join('')+'</tbody></table></div>')
-else basic+=card('生辰資料',fields([['出生日期',birth(m)],['出生時辰',esc(m.hour||'待補')],['生肖',esc(m.z||'待補')],['生辰八字',esc(m.bz||'待補')]]))
+else basic+=card('生辰資料',fields([['出生日期',birth(m)],['出生時辰',esc(m.hour||'待補')],['生肖',esc(m.z||'待補')],['出生地',esc(m.place||'未填')],['生辰八字',esc(m.bz||'待補')]]))
 let history=card(fam?'家庭法事紀錄':'個人法事紀錄',btn('eventForm(-1)','＋ 登記法事','primary')+(events.map(e=>`<div class=history><div class=row><b>${esc(e.title)}　${esc(e.date)}</b>${link('eventForm('+e.k+')','修改')}</div>${e.ids.map(k=>esc(h.m[k].name)).join('、')}<p>${esc(e.note)}</p></div>`).join('')||'<div class=empty>尚無法事紀錄</div>'))
 let logs=card('跟進紀錄',(fam?h.m:[m]).map(p=>'<div class="row history"><b>'+esc(p.name)+'</b>'+pill(p)+btn('mi='+h.m.indexOf(p)+';followForm()','＋ 新增跟進')+'</div>'+[...(p.logs||[])].reverse().map(l=>'<div class=history><small>'+esc(l.date)+' · '+esc(l.method)+'</small><p>'+esc(l.note)+'</p></div>').join('')).join(''))
 P.innerHTML='<header><div><h2>'+esc(title)+'</h2><small>'+(fam?'家庭檔案 · '+code(h,'F'):'個人檔案 · '+code(m))+'</small></div><div class=bar>'+(trail.length?btn('previous()','返回上層'):'')+btn(fam?'editHome(false)':'member(mi)','修改','primary')+btn('P.close()','關閉')+'</div></header><div class=tabline>'+['基本資料','法事紀錄 ('+events.length+')','跟進紀錄'].map((t,i)=>btn('profileTab='+i+';show()',t,profileTab===i?'on':'')).join('')+'</div><div class=body>'+[basic,history,logs][profileTab]+'</div>';if(!P.open)P.showModal()
@@ -101,13 +102,13 @@ function cancelForm(){if(!leave())return;dirty=false;E.close()}
 E.oncancel=e=>{e.preventDefault();cancelForm()}
 function form(title,html,fn,mode=''){
 if(E.open&&!leave())return false;dirty=false;let createMode=mode==='create',editMode=mode==='edit';
-E.className=editMode?'side':createMode?'create':mode==='member'?'member':'';
+delete E.dataset.direct;E.className=editMode?'side':createMode?'create':mode==='member'?'member':'';
 E.innerHTML='<form id=f><header><h2>'+esc(createMode?'新增顧客':title)+'</h2>'+btn('cancelForm()','×')+'</header><div class=body>'+(createMode?'<div class=types><b>檔案類型</b>'+['家庭檔案','個人檔案'].map((x,k)=>'<button type=button aria-pressed="'+(title===(k?'新增個人':'新增家庭'))+'" onclick="if(this.getAttribute(&quot;aria-pressed&quot;)!==&quot;true&quot;)create('+k+')">'+x+'</button>').join('')+'<small><strong>*</strong> 必填</small></div>':'')+(mode?html:card('填寫資料',html))+'</div><footer><span class=notice id=err role=alert></span><span class=space></span>'+btn('cancelForm()','取消')+'<button class=primary>'+(createMode?'儲存並建立檔案':editMode?'儲存修改':'儲存')+'</button></footer></form>'
 let f=$('f');f.oninput=()=>{dirty=true;$('err').textContent='';if($('num'))$('num').textContent=f.querySelectorAll('[name=ids]:checked').length+' 人已選'}
 f.onsubmit=e=>{e.preventDefault();let d=new FormData(f),o=Object.fromEntries([...d].map(([k,v])=>[k,v.trim()]));if([...f.querySelectorAll('[required]')].some(x=>!x.value.trim()))return $('err').textContent='請填寫必填資料';fn(o,d)}
 if(!E.open)E.showModal();(f.elements.namedItem('name')||f.querySelector('input:not([type=checkbox]),textarea'))?.focus({preventScroll:true});return true
 }
-function save(){dirty=false;numbering();let ok=storeBook();E.close();chosen.clear();draw();show();if(!ok)alert('瀏覽器無法儲存，變更僅保留至重新整理。')}
+function save(){dirty=false;numbering();let ok=storeBook();let direct=E.dataset.direct;E.close();if(!direct)chosen.clear();draw();if(direct){$('msg').textContent='已將「'+M().name+'」加入'+family(H());clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',2800)}else show();if(!ok)alert('瀏覽器無法儲存，變更僅保留至重新整理。')}
 function create(k){if(E.open&&!leave())return;dirty=false;familyPage=false;if(k)member(-1);else editHome(true)}
 function editHome(add){let h=add?{}:H();form(add?'新增家庭':'修改家庭檔案',card('家庭資料',grid(input('label','家庭名稱',add?'':family(h),true)+input('addr','家庭地址',h.addr)))+card('主要聯絡人',grid(input('name','姓名',h.name,true)+input('phone','家庭電話',h.phone,true,'tel'))+'<br><small>主要聯絡人同時擁有個人檔案。儲存後可繼續新增家人或關聯已有個人。</small>'),o=>{
 if(db.some((v,i)=>(add||i!==hi)&&norm(v.phone)===norm(o.phone))&&!confirm('已有相同電話，確認是不同的家庭？'))return;
@@ -115,18 +116,44 @@ familyPage=true;if(add){hi=db.push({...o,m:[{name:o.name,rel:'本人'}],events:[
 function member(j,index=-1){let m=H().m[j]||{},add=j<0;
 let html=(add?card('家庭關聯',joinControls(index)):j>0?card('家庭關聯',input('rel','與主要聯絡人的關係',m.rel,true)):'')+
 card('基本資料',grid(input('name','姓名',m.name,true)+input('tel',add?'聯絡電話':j===0?'聯絡電話':'個人電話（可沿用家庭電話）',j===0?H().phone:m.tel,j===0,'tel')+'<div class=full>'+input('addr',add?'居住地址':j===0&&H().solo?'個人地址':'個人地址（留空沿用家庭地址）',j===0&&H().solo?H().addr:m.addr)+'</div>'))+
-card('生辰資料', '<div class="grid birthgrid">'+select('cal','出生曆法',m.cal,['新曆','農曆'])+'<div id=datebox></div>'+input('hour','出生時間或時辰',m.hour)+select('z','生肖',m.z,['',...Z])+'<small class=full id=hint></small><div class=full>'+input('bz','生辰八字（由師傅填寫）',m.bz)+'</div></div>')
-if(!form(add?'新增個人':'修改個人檔案',html,o=>{if(add)return register(o);if(!j){o.rel='本人';H().name=o.name;H().phone=o.tel;o.tel='';if(H().solo){H().addr=o.addr;o.addr=''}}Object.assign(m,o);save()},add?(index<0?'create':'member'):'edit'))return;
+card('生辰資料', '<div class="grid birthgrid">'+select('cal','出生曆法',m.cal,['新曆','農曆'])+'<div id=datebox></div>'+input('hour','出生時間或時辰',m.hour)+select('z','生肖',m.z,['',...Z]).replace('待補','自動推算')+'<small class=full id=hint></small><div class=half>'+input('place','出生地（選填）',m.place).replace('maxlength','placeholder="例：香港、廣州" maxlength')+'</div><div class=half>'+input('bz','生辰八字（由師傅填寫）',m.bz)+'</div></div>')
+if(!form(add?(index>=0?'新增成員':'新增個人'):'修改個人檔案',html,o=>{o.manualZ=$('f').elements.z.dataset.manual==='1';if(add)return register(o);if(!j){o.rel='本人';H().name=o.name;H().phone=o.tel;o.tel='';if(H().solo){H().addr=o.addr;o.addr=''}}Object.assign(m,o);save()},add?(index<0?'create':'member'):'edit'))return;
 
-let f=$('f');if(j<0)joinMode(index<0?'solo':'existing');let dates={[m.cal||'新曆']:m.date||''},prev=f.elements.cal.value;function refresh(){let c=f.elements.cal.value;if(f.elements.date)dates[prev]=f.elements.date.value;prev=c;$('datebox').innerHTML=input('date',c==='新曆'?'出生日期':'農曆（請註明年份、閏月及日子）',dates[c],false,c==='新曆'?'date':'text');let d=f.elements.date;d.oninput=()=>{$('hint').textContent=c==='農曆'?'按原文保存，未提供反向換算。':d.value?'農曆 '+lunar.format(new Date(d.value+'T12:00:00+08:00')):''};d.oninput()}f.elements.cal.onchange=refresh;refresh()}
+let f=$('f');if(j<0){if(index>=0)relation(f.elements.target);else joinMode('solo')}let dates={[m.cal||'新曆']:m.date||''},prev=f.elements.cal.value;let first=true,manual=!!m.manualZ,auto='';
+function update(){
+let c=f.elements.cal.value,v=f.elements.date.value.trim(),yr=0,description='';
+if(c==='新曆'&&v){
+ let d=new Date(v+'T12:00:00+08:00');
+ if(Number.isFinite(+d)){yr=Number(lunar.formatToParts(d).find(p=>p.type==='relatedYear')?.value);description='農曆 '+lunar.format(d)}
+}else if(c==='農曆'){
+ let str=v.normalize('NFKC').replace(/^農曆\s*/,'').replace(/[零〇一二三四五六七八九]/g,x=>String('〇一二三四五六七八九'.indexOf(x==='零'?'〇':x)));
+ yr=Number(str.match(/^(\d{4})(?!\d)/)?.[1]);description=yr?'農曆 '+yr+' 年':'請先填農曆年份，例如 1992 年三月初八';
+}
+auto=yr>=1000&&yr<=9999?Z[(yr-4)%12]:'';
+if(first&&m.z&&m.z!==auto)manual=true;
+if(!manual)f.elements.z.value=auto;
+let current=f.elements.z.value;
+$('hint').textContent=[description,auto?'按農曆正月初一分年，屬'+auto:'',manual&&current?'手動指定屬'+current+'，選「自動推算」可恢復':!v?'填寫出生日期後自動推算生肖，亦可手動指定。':''].filter(Boolean).join('　·　');
+f.elements.z.dataset.manual=manual?'1':'0';first=false
+}
+f.elements.z.onchange=()=>{manual=!!f.elements.z.value;update()}
+function refresh(){let c=f.elements.cal.value;if(f.elements.date)dates[prev]=f.elements.date.value;prev=c;$('datebox').innerHTML=input('date',c==='新曆'?'出生日期':'農曆出生日期',dates[c],false,c==='新曆'?'date':'text');let d=f.elements.date;d.placeholder='例：1992 年三月初八';d.oninput=update;update()}
+f.elements.cal.onchange=refresh;refresh()}
 function useTitle(btn){$('f').elements.namedItem('title').value=btn.textContent;$('f').oninput()}
 function pickAll(){let a=[...$('f').querySelectorAll('[name=ids]')],v=!a.every(el=>el.checked);a.forEach(el=>el.checked=v);$('f').oninput()}
 function eventForm(i){let h=H(),e=h.events[i]||{ids:familyPage?[]:[mi],date:new Date(Date.now()+28800000).toISOString().slice(0,10)};form(i<0?'登記法事':'編輯法事','<div class=row><b>參與成員 *</b><small id=num>'+e.ids.length+' 人已選</small><button class=quick type=button onclick="pickAll()">全選／取消全選</button></div><div class=grid>'+h.m.map((m,k)=>'<label class=pick><input type=checkbox name=ids value="'+k+'" '+(e.ids.includes(k)?'checked':'')+'> '+esc(m.name)+' · '+esc(m.rel)+'</label>').join('')+'</div><hr>'+input('date','法事日期',e.date,true,'date')+input('title','法事項目',e.title,true).replace('maxlength','list=items maxlength')+'<datalist id=items><option>祈福</option><option>安太歲</option><option>酬神</option></datalist><div class=chips><button type=button onclick="useTitle(this)">祈福</button><button type=button onclick="useTitle(this)">安太歲</button><button type=button onclick="useTitle(this)">酬神</button></div><label>備註<textarea rows=3 name=note>'+esc(e.note)+'</textarea></label>',(o,d)=>{o.ids=d.getAll('ids').map(Number);if(!o.ids.length)return $('err').textContent='請選擇至少一位參與成員';if(i<0)h.events.push(o);else Object.assign(h.events[i],o);profileTab=1;if(!o.ids.includes(mi)&&!familyPage){mi=o.ids[0];trail=[];}save();})}
 function startEvent(i,k){trail=[];hi=i;mi=H().events[k].ids[0];familyPage=false;eventForm(k)}
 function startFollow(i,j){trail=[];familyPage=false;hi=i;mi=j;followForm()}
 function followForm(){form('跟進 · '+esc(M().name),'<p>聯絡電話　'+esc(phone(H(),M()))+'</p>'+select('method','聯絡方式','電話',['電話','WhatsApp','面談','其他'])+'<label>聯絡內容 *<textarea required name=note></textarea></label>'+input('next','下次跟進日期（留空表示已完成）','','','date'),o=>{(M().logs??=[]).push({...o,date:day()});profileTab=2;save()})}
+function rowMember(i,existing){
+hi=i;mi=0;familyPage=true;profileTab=0;trail=[];
+if(existing)attachExisting();else member(-1,i);
+if(E.open)E.dataset.direct='1'
+}
 function newPersonal(i=-1){member(-1,i)}
 function joinControls(idx){
+if(idx>=0)return '<input type=hidden name=target value="'+idx+'"><b>'+esc(family(db[idx]))+'</b><div id=relation></div>'
+
 return '<div class=join>'+['獨立個人','關聯已有家庭','新建家庭'].map((n,k)=>'<button type=button data-join="'+['solo','existing','new'][k]+'" onclick="joinMode(this.dataset.join,true)">'+n+'</button>').join('')+'</div><div id=homes class=grid><label>查找家庭<input type=search placeholder="輸入家庭名稱、主要聯絡人或電話" oninput="searchHomes(this)"></label><label>所屬家庭 *<select name=target onchange="relation(this)"><option value="">請選擇家庭</option><option value="new" hidden>新建家庭</option>'+db.map((h,i)=>h.solo?'':'<option value="'+i+'" '+(i===idx?'selected':'')+'>'+esc(family(h))+' · '+esc(h.phone)+'</option>').join('')+'</select></label><small class="full notice" id=noMatch></small></div><div id=relation></div><small id=joinInfo></small>'
 }
 function joinMode(mode,manual=false){
@@ -152,7 +179,7 @@ function relation(el){let v=el.value;$('relation').innerHTML=v==='new'?input('la
 function attachExisting(){
 let options=db.map((h,i)=>h.solo?'<option value="'+i+'">'+esc(h.name)+' · '+esc(h.phone)+'</option>':'').join('');
 if(!options){alert('目前沒有未關聯的個人檔案。');return}
-form('關聯至 '+esc(family(H())),'<label>已有個人檔案<select required name=who><option value="">選擇未關聯的個人</option>'+options+'</select></label>'+input('rel','與主要聯絡人的關係','',true)+'<p>原有電話、跟進和法事紀錄將一併保留。</p>',o=>{if(mergeSolo(+o.who,hi,o.rel))save()})}
+form('關聯至 '+family(H()),'<label>已有個人檔案<select required name=who><option value="">選擇未關聯的個人</option>'+options+'</select></label>'+input('rel','與主要聯絡人的關係','',true)+'<p>原有電話、跟進和法事紀錄將一併保留。</p>',o=>{if(mergeSolo(+o.who,hi,o.rel))save()})}
 function mergeSolo(i,to,rel){
 let h=db[i],dest=db[to],m=h.m[0];if(!confirm('將「'+m.name+'」關聯至「'+family(dest)+'」，並保留原有紀錄？'))return false;
 m.rel=rel;m.tel=h.phone;m.addr=m.addr||h.addr;mi=dest.m.push(m)-1;dest.events.push(...h.events.map(e=>({...e,ids:[mi]})));db.splice(i,1);hi=db.indexOf(dest);return true}
@@ -164,7 +191,7 @@ function register(o){
 let originHome=H();let fromHome=P.open&&familyPage;let target=o.target,label=o.label;delete o.target;delete o.label;
 if(target&&target!=='new'){if(db[+target].m.some(m=>m.name===o.name)&&!confirm('這個家庭已有同名成員，仍要另建個人檔案？'))return;hi=Number(target);mi=H().m.push(o)-1}
 else{if(db.some(h=>norm(h.phone)===norm(o.tel))&&!confirm('已有相同電話，仍要另建檔案？'))return;o.rel='本人';hi=db.push({solo:!target,label,name:o.name,phone:o.tel,addr:o.addr,m:[{...o,tel:'',addr:''}],events:[]})-1;mi=0}
-if(fromHome)trail.push([db.indexOf(originHome),0,true,0]);else{trail=[];go(0,1)}familyPage=false;profileTab=0;familyView=false;save()}
+if(E.dataset.direct){save();return}if(fromHome)trail.push([db.indexOf(originHome),0,true,0]);else{trail=[];go(0,1)}familyPage=false;profileTab=0;familyView=false;save()}
 
 function quickEvent(i,j,fam){trail=[];hi=i;mi=j;familyPage=fam;eventForm(-1)}
 function findPerson(){form('選擇顧客','<label>搜尋姓名、編號或電話<input type=search id=lookup oninput="suggest()"></label><div id=suggestions></div>',()=>{});$('f').querySelector('footer .primary').remove();suggest()}
